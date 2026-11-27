@@ -17,7 +17,7 @@ git clone https://github.com/wesleyara/linux-boostrap.git ~/linux-bootstrap && b
 | `fonts`  | JetBrains Mono |
 | `apps`   | Claude Code, VS Code, Chrome, Discord |
 | `node`   | nvm + versão do Node escolhida (+ yarn/pnpm) |
-| `repos`  | DockerLocal (`:5100`), ClickLocal (`:8880`), DbLocal (comando `dblocal`, `:5555`), Wttp, TextShot e gnome-shell-pano (só GNOME) em `~/dev` |
+| `repos`  | DockerLocal (`:5100`), ClickLocal (`:8880`), DbLocal (`:5555`), Wttp, TextShot e gnome-shell-pano (só GNOME) em `~/dev` |
 
 ## Opções
 

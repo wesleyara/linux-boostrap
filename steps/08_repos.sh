@@ -68,11 +68,18 @@ _repo_clicklocal() {
 _repo_dblocal() {
   local dir=$REPOS_DIR/DbLocal
   clone_or_update https://github.com/wesleyara/DbLocal.git "$dir" || return 1
-  load_nvm || { err "nvm indisponível: rode o passo 'node' antes."; return 1; }
-  (cd "$dir" && pnpm install && pnpm build) || return 1
-  mkdir -p "$HOME/.local/bin"
-  ln -sfn "$dir/bin/dblocal.mjs" "$HOME/.local/bin/dblocal"
-  ok "DbLocal instalado: rode 'dblocal' (http://127.0.0.1:5555)."
+  # Remove o comando da instalação antiga (via pnpm), que disputaria a porta 5555 com o container.
+  if [[ -L $HOME/.local/bin/dblocal && $(readlink "$HOME/.local/bin/dblocal") == "$dir/bin/dblocal.mjs" ]]; then
+    rm -f "$HOME/.local/bin/dblocal"
+  fi
+  mkdir -p "$dir/docker/databases"
+  info "Build e start do DbLocal (docker compose)..."
+  (cd "$dir" && docker_cmd compose -f docker/compose.example.yml up -d --build) || return 1
+  if wait_http http://127.0.0.1:5555/api/health 60; then
+    ok "DbLocal no ar: http://127.0.0.1:5555"
+  else
+    warn "DbLocal subiu, mas o health não respondeu em 60s. Veja: docker compose -f docker/compose.example.yml logs"
+  fi
 }
 
 _repo_textshot() {
